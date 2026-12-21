@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: ghcr.io/deekip13/hello-api
-  tag: "latest"
+  tag: "88373808a47ae8ab7c51932d96cb6586195e3cb4"
   pullPolicy: IfNotPresent
 
 greeting: "Hello"
