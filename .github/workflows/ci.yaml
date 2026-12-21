@@ -3,6 +3,7 @@ name: ci
 on:
   push:
     branches: [main]
+    paths-ignore: ["chart/**", "argocd/**", "**.md"]   # NEW: no loop when CI commits to chart/
   pull_request:
     branches: [main]
 
@@ -27,7 +28,7 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write   # NEW: allowed to commit the new tag
       packages: write
     steps:
       - uses: actions/checkout@v7
@@ -60,3 +61,11 @@ jobs:
 
       - name: Push image
         run: docker push "$IMAGE:$GITHUB_SHA"
+
+      - name: Write new tag into the Helm chart (GitOps)   # NEW
+        run: |
+          sed -i "s/^  tag: .*/  tag: \"${GITHUB_SHA}\"/" chart/hello-api/values.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "deploy: hello-api ${GITHUB_SHA::7}"
+          git push

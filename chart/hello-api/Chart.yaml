@@ -1,0 +1,6 @@
+apiVersion: v2
+name: hello-api
+description: Tiny Flask API used to learn CI/CD and GitOps
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
