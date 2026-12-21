@@ -13,7 +13,7 @@ GREETING = os.getenv("GREETING", "Hello")
 @app.get("/")
 def hello():
     REQUESTS.inc()
-    return jsonify(message=f"{GREETING} from hello-api", version=VERSION)
+    return jsonify(message=f"{GREETING} from hello-api v2", version=VERSION)
 
 
 @app.get("/health")
